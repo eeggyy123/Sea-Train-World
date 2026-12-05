@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第六站台 · 水上列车</title></head>
+<body>
+<div id="viewport" aria-label="水上列车三维场景"></div>
+<div id="loading" role="status"><span>海原电铁 · 六番线</span><h1>下一站，海的另一边</h1><p id="load-message">正在准备车票</p><progress id="load-progress" max="100" value="0"></progress><p><a id="retry" href="./" hidden>重新登车 →</a></p><noscript>请开启 JavaScript，才能进入三维列车世界。</noscript></div>
+<header class="hud"><div class="identity"><span class="seal">六</span><div><p>海 原 电 铁</p><h1>第六站台</h1></div></div><div class="ride-info"><span id="hour">日落之前</span><span class="fine">单程 · 不必着急</span></div></header>
+<div id="station" aria-live="polite"></div>
+<footer class="hud"><div class="view-picker" role="group" aria-label="观察位置"><button data-view="window" aria-pressed="true">窗边</button><button data-view="cabin" aria-pressed="false">车厢</button><button data-view="exterior" aria-pressed="false">海上</button></div><div class="tools"><button id="pause" aria-pressed="false">暂停旅程</button><button id="director" aria-pressed="false">跟随镜头</button><button id="time">进入暮色</button><button id="sound" aria-pressed="false">开启列车声音</button><button id="hide">收起界面</button></div><p class="hint">拖动环顾 · 留在这里，听一会儿风</p></footer>
+<button id="restore" hidden>显示界面</button><button id="exit" aria-label="重新开始水上列车旅程">重新出发 ↗</button>
+<script type="module" src="/src/main.js"></script>
+</body></html>
