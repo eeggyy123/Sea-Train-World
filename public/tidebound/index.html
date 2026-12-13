@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#181d39"><title>潮汐铁道 · TIDEBOUND</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main id="stage" aria-label="海上列车交互场景">
+<canvas id="sea"></canvas><video id="reel" playsinline muted loop preload="none" poster="cover.jpg" hidden></video>
+</main>
+<div id="veil"></div>
+<div id="ui">
+<header>
+<div class="brand">
+<svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 32a23 23 0 1 1 44 0M6 36q5-4 10 0t10 0 10 0 10 0M11 42q4-3 9 0t10 0 10 0M21 47q5 2 10 0"/><path d="M14 30V17q0-6 12-6t12 6v13zM15 23h22M15 16h22M26 16v7M19 30l-3 5m17-5 3 4M22 8h8"/><circle cx="19" cy="26.5" r="1" fill="currentColor"/><circle cx="33" cy="26.5" r="1" fill="currentColor"/></svg>
+<div>潮汐铁道<small>TIDEBOUND</small></div></div>
+<nav id="route" aria-label="选择海域"></nav>
+<aside>
+<button id="sound" aria-label="开启音乐" title="开启音乐 (M)"></button>
+<button id="photo" aria-label="保存照片" title="保存照片 (P)"></button>
+<button id="help" aria-label="旅行指南" title="旅行指南 (?)"></button>
+<button id="screen" aria-label="全屏" title="全屏"></button>
+</aside>
+</header>
+<div id="badge" hidden>视频模式</div>
+<div id="hud" hidden><div id="stick"><i></i></div><div id="rise"><button data-key="e" aria-label="上升">＋</button><button data-key="q" aria-label="下降">−</button></div></div>
+<footer>
+<div class="caption"><div><span id="chapter">01</span><b></b><span id="english">SUNSET BEACON</span></div><h1 id="name">落日灯塔</h1></div>
+<div class="controls">
+<button id="pause" aria-label="暂停" title="暂停 (空格)"></button>
+<i></i>
+<button id="cams" aria-label="选择机位"></button>
+<i></i>
+<button id="fly" title="自由飞行 (F)"></button>
+<button id="cinema"></button>
+<div id="menu" hidden></div>
+</div>
+<div class="hint"><span id="tips"></span><button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面"></button></div>
+</footer>
+<div id="timeline" hidden><span id="clock"></span><input aria-label="短片进度" type="range" min="0" max="47.99" step=".01" value="0"><span>00:48</span></div>
+</div>
+<button id="restore" hidden title="显示界面" aria-label="显示界面"></button>
+<div id="toast" role="status"></div>
+<dialog id="guide">
+<button id="close" aria-label="关闭"></button>
+<small>TIDEBOUND &nbsp; / &nbsp; FIELD GUIDE</small>
+<h2>旅行指南</h2>
+<div id="manual">
+<p>拖动环顾，滚轮或双指缩放。点选上方站名换景，点下方机位名称换个角度。</p>
+<section><span>自由飞行 / 返回列车</span><kbd>F</kbd></section>
+<section><span>移动 · 降低 / 升高</span><kbd>W A S D &nbsp;·&nbsp; Q E</kbd></section>
+<section><span>加速飞行</span><kbd>Shift</kbd></section>
+<p class="touch">手机上使用左侧摇杆移动，右侧加减键升降。暂停后仍能移动相机。</p>
+<section><span>拍照 · 隐藏界面</span><kbd>P &nbsp;·&nbsp; H</kbd></section>
+<section><span>暂停 / 继续 · 声音</span><kbd>空格 &nbsp;·&nbsp; M</kbd></section>
+</div>
+<label>旅行速度<select id="rate"><option value=".5">0.5 ×</option><option selected value="1">1 ×</option><option value="1.5">1.5 ×</option><option value="2">2 ×</option></select></label>
+<label id="qualityLabel">画质<select id="quality"><option value="1200">流畅</option><option value="1920" selected>高清</option><option value="2880">超清</option></select></label>
+</dialog>
+<audio loop id="music" preload="metadata" src="score.m4a"></audio>
+<script src="world.js"></script><script src="engine.js"></script><script src="raster.js"></script><script src="journey.js"></script>
+</body></html>
