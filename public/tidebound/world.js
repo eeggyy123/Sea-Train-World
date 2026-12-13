@@ -377,7 +377,7 @@ function build(scene,lightweight=false){
  for(let j=0;j<125;j++){
  let a=j*2.4,q=sqrt(r()),X=x+cos(a)*K*21*q,Z=z+sin(a)*K*20*q,Y=y+K*(26-q*q*10+rand(-2,1))
  let col=blend('1f5844','9fbf47',clamp((Y-y)/K*.056-.58+.22*sin(a)))
- if(!lightweight||j%4===0)orb(X,Y,Z,K*rand(1.7,4.4),K*rand(1.5,3.2),K*3,col,5,.13)}
+ orb(X,Y,Z,K*rand(1.7,4.4),K*rand(1.5,3.2),K*3,col,5,.13)}
  seed=saved
  
  }
