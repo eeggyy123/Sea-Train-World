@@ -251,8 +251,13 @@ async function start(){
  if(qs.has('view'))angle=clamp(parseInt(qs.get('view'))||0,0,8)
  if(qs.has('time'))t=clamp(parseFloat(qs.get('time'))||0,0,11.99)
  
+ if(qs.has('film')){
+   mode='film';ch=0;t=0
+   msg('已进入放映 · 点击右上角扬声器开启配乐',4600)
+ }
  controls();audio()
  try{let img=new Image();img.src='sky.png';await img.decode();try{scene=renderer(sea,img)}catch(err){if(err.message!=='WebGL 2')console.warn(err);scene=raster(sea,img)}draw()
+ if(scene.portable&&mode==='film')prepareMovie()
  sea.addEventListener('webglcontextlost',e=>{e.preventDefault();useVideo()})
  let j=1;function prepare(){if(scene&&!scene.portable&&j<4){scene.init(j++);setTimeout(prepare,670)}}setTimeout(prepare,850)
  }catch(err){console.error(err);useVideo()}
